@@ -1,0 +1,20 @@
+import { fileURLToPath } from 'node:url';
+
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+    reactCompiler: true,
+    allowedDevOrigins: ['192.168.56.1'],
+    turbopack: {
+        root: fileURLToPath(new URL('.', import.meta.url)),
+    },
+    images: {
+        remotePatterns: [
+            {
+                protocol: 'https',
+                hostname: 'rickandmortyapi.com',
+            },
+        ],
+    },
+};
+
+export default nextConfig;
